@@ -35,6 +35,32 @@ To run this project locally:
 
 **## ☁️ Deployment**
 This repository is configured to automatically deploy to Cloudflare Pages on every push to the main branch.
-Framework Preset: Vite
-Build Command: npm run build
-Output Directory: dist
+## 🚀 AI Studio to GitHub & Cloudflare Deployment Guide
+
+This application was generated in Google AI Studio and deployed via a continuous integration pipeline using GitHub and Cloudflare Pages.
+
+### Step 1: AI Studio Generation
+1. Built using **Google AI Studio App Build** with custom System Instructions for a Weather Intelligence App.
+2. Integrated with the public [Open-Meteo API](https://open-meteo.com/) for weather geocoding and forecast data.
+
+### Step 2: Export & Connect to GitHub
+1. In Google AI Studio, clicked **Export** / **GitHub**.
+2. Connected GitHub account and pushed the generated React + Vite codebase to the `main` branch of the target repository (`weather-intelligence-app`).
+
+### Step 3: Cloudflare Pages Deployment
+1. Logged into **Cloudflare Dashboard** $\rightarrow$ **Workers & Pages** $\rightarrow$ **Create Application** $\rightarrow$ **Pages** tab.
+2. Selected **Connect to Git** and linked the `weather-intelligence-app` repository.
+3. Configured **Build Settings**:
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Build Output Directory:** `dist`
+   - **Environment Variables:** Set `NODE_VERSION` to `18` (or higher)
+4. Clicked **Save and Deploy** to trigger the initial deployment.
+
+---
+
+## 🔍 Verification & Evidence Checklist
+- [x] **Repository Files:** `src/`, `package.json`, `vite.config.ts`, `README.md`
+- [x] **No Restricted Features Used:** Built purely client-side without requiring Google Cloud Secrets, Google Cloud Run, or paid API keys.
+- [x] **CI/CD Automation:** Every push to the `main` branch automatically triggers a fresh deployment on Cloudflare Pages.
+
