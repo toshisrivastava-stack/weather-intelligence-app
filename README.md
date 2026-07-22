@@ -56,6 +56,17 @@ This application was generated in Google AI Studio and deployed via a continuous
 4. Clicked **Save and Deploy** to trigger the initial deployment.
 
 ---
+## 🎨 Aesthetic Themes
+
+The Weather Intelligence App features 5 custom, dynamically selectable lighting & color themes:
+
+1. **Frosted Glass (Default):** Deep cosmic slate canvas paired with vibrant blue, emerald, and purple mesh gradient orbs.
+2. **Sunset Twilight:** Warm twilight canvas featuring glowing amber, coral, and magenta ambient lights.
+3. **Cyber Neon:** Pitch-black backdrop paired with high-contrast electric cyan and fuchsia mesh orbs.
+4. **Northern Aurora:** Deep midnight zinc canvas highlighted by shimmering mint green, teal, and polar blue lights.
+5. **Azure Daybreak:** Rich ocean midnight background enriched with radiant sky blue, cyan, and gold lighting.
+
+--
 
 ## 🔍 Verification & Evidence Checklist
 - [x] **Repository Files:** `src/`, `package.json`, `vite.config.ts`, `README.md`
