@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { CloudSun, Bookmark, Star, Trash2 } from 'lucide-react';
 import { LocationItem, SpeedUnit, TemperatureUnit } from '../types/weather';
+import { ThemeId } from '../types/theme';
+import { ThemeSelector } from './ThemeSelector';
 
 interface NavbarProps {
   tempUnit: TemperatureUnit;
   setTempUnit: (unit: TemperatureUnit) => void;
   speedUnit: SpeedUnit;
   setSpeedUnit: (unit: SpeedUnit) => void;
+  themeId: ThemeId;
+  setThemeId: (id: ThemeId) => void;
   favorites: LocationItem[];
   onSelectFavorite: (loc: LocationItem) => void;
   onRemoveFavorite: (id: number) => void;
@@ -18,6 +22,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setTempUnit,
   speedUnit,
   setSpeedUnit,
+  themeId,
+  setThemeId,
   favorites,
   onSelectFavorite,
   onRemoveFavorite,
@@ -61,7 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Theme Selector */}
+          <ThemeSelector currentThemeId={themeId} onSelectTheme={setThemeId} />
+
           {/* Live Clock Display */}
           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white/80 text-xs font-mono backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>

@@ -8,6 +8,7 @@ import {
   SpeedUnit,
   TemperatureUnit,
 } from './types/weather';
+import { THEME_OPTIONS, ThemeId } from './types/theme';
 import { getWeatherData, reverseGeocode } from './services/weatherApi';
 import { Navbar } from './components/Navbar';
 import { SearchHeader } from './components/SearchHeader';
@@ -28,6 +29,7 @@ const DEFAULT_LOCATION: LocationItem = {
 
 const FAVORITES_KEY = 'weather_app_favorites_v1';
 const LAST_LOC_KEY = 'weather_app_last_loc_v1';
+const THEME_KEY = 'weather_app_theme_v1';
 
 export default function App() {
   const [currentLocation, setCurrentLocation] = useState<LocationItem>(() => {
@@ -50,6 +52,16 @@ export default function App() {
     return [DEFAULT_LOCATION];
   });
 
+  const [themeId, setThemeId] = useState<ThemeId>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY) as ThemeId;
+      if (saved && THEME_OPTIONS.some((t) => t.id === saved)) return saved;
+    } catch (e) {
+      console.warn('Failed to parse theme:', e);
+    }
+    return 'frosted';
+  });
+
   const [forecastData, setForecastData] = useState<ForecastResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isLocating, setIsLocating] = useState<boolean>(false);
@@ -57,6 +69,9 @@ export default function App() {
 
   const [tempUnit, setTempUnit] = useState<TemperatureUnit>('C');
   const [speedUnit, setSpeedUnit] = useState<SpeedUnit>('kmh');
+
+  // Active Theme Config
+  const activeTheme = THEME_OPTIONS.find((t) => t.id === themeId) || THEME_OPTIONS[0];
 
   // Save state to localStorage
   useEffect(() => {
@@ -68,6 +83,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    localStorage.setItem(THEME_KEY, themeId);
+  }, [themeId]);
 
   // Fetch forecast data from Open-Meteo
   const fetchWeather = useCallback(async (loc: LocationItem) => {
@@ -147,11 +166,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500 selection:text-black relative overflow-hidden">
-      {/* Frosted Glass Mesh Gradient Orbs */}
-      <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/25 rounded-full blur-[130px] pointer-events-none"></div>
-      <div className="fixed bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-emerald-500/20 rounded-full blur-[150px] pointer-events-none"></div>
-      <div className="fixed top-[20%] right-[10%] w-[35%] h-[40%] bg-purple-600/20 rounded-full blur-[110px] pointer-events-none"></div>
+    <div className={`min-h-screen ${activeTheme.canvasBg} font-sans selection:bg-cyan-500 selection:text-black relative overflow-hidden transition-colors duration-500`}>
+      {/* Dynamic Theme Mesh Gradient Orbs */}
+      <div className={`fixed top-[-10%] left-[-10%] w-[55%] h-[55%] rounded-full ${activeTheme.orb1} pointer-events-none transition-all duration-700`}></div>
+      <div className={`fixed bottom-[-10%] right-[-10%] w-[65%] h-[65%] rounded-full ${activeTheme.orb2} pointer-events-none transition-all duration-700`}></div>
+      <div className={`fixed top-[20%] right-[10%] w-[40%] h-[45%] rounded-full ${activeTheme.orb3} pointer-events-none transition-all duration-700`}></div>
 
       {/* Navbar Header */}
       <Navbar
@@ -159,6 +178,8 @@ export default function App() {
         setTempUnit={setTempUnit}
         speedUnit={speedUnit}
         setSpeedUnit={setSpeedUnit}
+        themeId={themeId}
+        setThemeId={setThemeId}
         favorites={favorites}
         onSelectFavorite={(loc) => setCurrentLocation(loc)}
         onRemoveFavorite={removeFavorite}
